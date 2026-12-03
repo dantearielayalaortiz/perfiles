@@ -538,3 +538,6 @@ body::after {
   .link:hover,
   .link:active { transform: none; }
 }
+
+/* «y plan de trabajo» con el mismo formato que «Sitio Web» */
+.links .link .link__note { margin-top: 0; font: inherit; color: inherit; letter-spacing: inherit; opacity: 1; white-space: normal; }
