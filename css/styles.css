@@ -1,0 +1,540 @@
+/* ==========================================================================
+   Dr. Dante Ariel Ayala Ortiz — página personal
+   Mobile-first · sin dependencias · tipografías alojadas localmente
+   ========================================================================== */
+
+/* ---------- Tipografías ---------- */
+@font-face {
+  font-family: "Archivo";
+  src: url("../assets/fonts/archivo-wdth.woff2") format("woff2-variations"),
+       url("../assets/fonts/archivo-wdth.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../assets/fonts/instrument-serif-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ---------- Tokens ---------- */
+:root {
+  --navy: #172f50;
+  --navy-2: #21395a;
+  --navy-deep: #0e1f38;
+  --green: #225e43;
+  --green-deep: #1a4a35;
+  --green-soft: #8fc3a8;   /* verde aclarado solo para detalles sobre fondo oscuro */
+  --white: #ffffff;
+  --ink-soft: rgba(255, 255, 255, 0.78);
+  --line: rgba(255, 255, 255, 0.16);
+
+  --font-sans: "Archivo", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+
+  --portrait: clamp(9.5rem, 34vw, 11.5rem);
+  --radius: 0.85rem;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background-color: var(--navy);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--white);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Profundidad: luz alta azul, base marino, halo verde muy discreto */
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgba(52, 86, 132, 0.55) 0%, transparent 60%),
+    radial-gradient(60% 45% at 12% 105%, rgba(34, 94, 67, 0.28) 0%, transparent 70%),
+    radial-gradient(70% 50% at 100% 60%, rgba(33, 57, 90, 0.7) 0%, transparent 70%),
+    linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 48%, var(--navy-deep) 100%);
+  background-attachment: fixed;
+}
+
+/* Grano fino: ruido fractal SVG, tono mezclado con el azul */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.32;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.1 -0.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* Viñeta suave para centrar la mirada */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(130% 90% at 50% 40%, transparent 55%, rgba(6, 16, 32, 0.45) 100%);
+}
+
+/* Ondas decorativas */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+.backdrop__wave {
+  stroke: rgba(255, 255, 255, 0.07);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.backdrop__wave--accent { stroke: rgba(143, 195, 168, 0.28); }
+.backdrop__wave--faint  { stroke: rgba(255, 255, 255, 0.05); }
+
+/* ---------- Composición ---------- */
+.profile {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 30rem;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding:
+    max(2.75rem, env(safe-area-inset-top))
+    max(1.25rem, env(safe-area-inset-right))
+    max(2.5rem, env(safe-area-inset-bottom))
+    max(1.25rem, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.profile__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---------- Retrato ---------- */
+.portrait {
+  position: relative;
+  width: var(--portrait);
+  aspect-ratio: 1;
+  margin-bottom: 1.6rem;
+}
+
+/* Anillo fino blanco + arco verde: firma visual del retrato */
+.portrait__ring {
+  position: absolute;
+  inset: -0.55rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+.portrait__ring::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  padding: 2.5px;
+  background: conic-gradient(from 195deg, transparent 0deg, var(--green) 18deg, var(--green-soft) 70deg, var(--green) 120deg, transparent 140deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+/* Disco: da tono al PNG transparente y lo funde con el fondo */
+.portrait__frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background:
+    radial-gradient(85% 85% at 50% 22%, #3a5a85 0%, var(--navy-2) 55%, var(--navy) 100%);
+  box-shadow:
+    0 1.25rem 2.5rem -1rem rgba(4, 12, 26, 0.75),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+.portrait__frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.portrait__frame--pending {
+  display: grid;
+  place-items: center;
+}
+.portrait__monogram {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: calc(var(--portrait) * 0.4);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ---------- Nombre ---------- */
+.name {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 640;
+  font-stretch: 112%;
+  text-transform: uppercase;
+  line-height: 1.02;
+  letter-spacing: 0.045em;
+  font-size: clamp(1.7rem, 8.2vw, 2.45rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.name__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  margin-bottom: 0.65em;
+  font-size: 0.4em;
+  font-weight: 560;
+  font-stretch: 118%;
+  letter-spacing: 0.32em;
+  /* compensa el tracking final para centrado óptico */
+  padding-left: 0.32em;
+  color: var(--green-soft);
+}
+.name__title::before,
+.name__title::after {
+  content: "";
+  width: 1.75rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+.name__line { display: block; }
+
+/* ---------- Ornamento ---------- */
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 1.35rem 0 1.15rem;
+}
+.ornament::before,
+.ornament::after {
+  content: "";
+  width: 2.25rem;
+  height: 1px;
+  background: var(--line);
+}
+.ornament i {
+  width: 0.4rem;
+  height: 0.4rem;
+  background: var(--green-soft);
+  transform: rotate(45deg);
+}
+
+/* ---------- Frase ---------- */
+.motto {
+  margin: 0;
+  max-width: 22ch;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.55rem, 6.6vw, 2rem);
+  line-height: 1.18;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+}
+.motto__mark {
+  color: var(--green-soft);
+  padding: 0 0.08em;
+}
+
+/* ---------- Descripción ---------- */
+.lead {
+  margin: 0.95rem 0 0;
+  max-width: 30ch;
+  font-size: 1rem;
+  line-height: 1.6;
+  font-stretch: 100%;
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+
+/* ---------- Conecta conmigo ---------- */
+.connect { margin-top: 2.35rem; }
+
+.connect__title {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0 0 1rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-stretch: 115%;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.86);
+}
+.connect__title::before,
+.connect__title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line));
+}
+.connect__title::after { background: linear-gradient(90deg, var(--line), transparent); }
+
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.7rem;
+}
+
+@media (min-width: 340px) {
+  .links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Móvil estrecho en dos columnas: priorizar la etiqueta completa */
+@media (min-width: 340px) and (max-width: 439.98px) {
+  .links { gap: 0.6rem; }
+  .link { gap: 0.6rem; padding: 0.55rem 0.6rem 0.55rem 0.5rem; font-size: 0.95rem; font-stretch: 100%; }
+  .link__icon { width: 2.25rem; height: 2.25rem; }
+  .link__arrow { display: none; }
+  .link .link__note { font-size: 0.78em; font-stretch: 88%; white-space: nowrap; }
+}
+
+/* Botones de una misma fila con igual altura */
+.links > li { display: flex; }
+.links > li > .link { flex: 1; min-width: 0; }
+
+/* ---------- Botón ---------- */
+.link {
+  --icon-bg: #eaf0f6;
+  --icon-fg: var(--navy);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 3.6rem;
+  padding: 0.6rem 0.8rem 0.6rem 0.6rem;
+  border-radius: var(--radius);
+  border: 1px solid rgba(23, 47, 80, 0.08);
+  background: var(--white);
+  color: var(--navy);
+  text-decoration: none;
+  font-size: 0.98rem;
+  font-weight: 600;
+  font-stretch: 104%;
+  letter-spacing: 0.01em;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 0.5rem 1.25rem -0.6rem rgba(4, 12, 26, 0.55);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.28s var(--ease),
+    color 0.28s var(--ease),
+    border-color 0.28s var(--ease),
+    box-shadow 0.28s var(--ease),
+    transform 0.28s var(--ease);
+}
+
+.link__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 0.6rem;
+  background: var(--icon-bg);
+  color: var(--icon-fg);
+  transition: background-color 0.28s var(--ease), color 0.28s var(--ease);
+}
+.link__icon svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: currentColor;
+}
+.link__icon--stroke svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.link__label {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Nota secundaria bajo la etiqueta (p. ej. «y plan de trabajo») */
+.link__note {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.8em;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: normal;
+  opacity: 0.72;
+}
+
+.link__arrow {
+  flex: none;
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.35;
+  transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
+}
+
+/* Estados interactivos: verde institucional (temporal, nunca permanente) */
+@media (hover: hover) {
+  .link:hover {
+    --icon-bg: rgba(255, 255, 255, 0.14);
+    --icon-fg: var(--white);
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 0.9rem 1.6rem -0.8rem rgba(10, 40, 26, 0.85);
+  }
+  .link:hover .link__arrow {
+    opacity: 1;
+    transform: translate(2px, -2px);
+  }
+}
+
+.link:focus { outline: none; }
+.link:focus-visible {
+  --icon-bg: rgba(255, 255, 255, 0.14);
+  --icon-fg: var(--white);
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--white);
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
+}
+.link:focus-visible .link__arrow { opacity: 1; }
+
+.link:active {
+  --icon-bg: rgba(255, 255, 255, 0.14);
+  --icon-fg: var(--white);
+  background: var(--green-deep);
+  border-color: var(--green-deep);
+  color: var(--white);
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 0.3rem 0.8rem -0.5rem rgba(10, 40, 26, 0.85);
+  transition-duration: 0.08s;
+}
+.link:active .link__arrow { opacity: 1; }
+
+/* Teléfonos muy angostos en dos columnas: más espacio para la etiqueta */
+@media (min-width: 340px) and (max-width: 374.98px) {
+  .link { gap: 0.5rem; padding-left: 0.45rem; font-size: 0.9rem; }
+  .link__icon { width: 2rem; height: 2rem; }
+  .link__icon svg { width: 1.05rem; height: 1.05rem; }
+}
+
+/* ---------- Pantallas amplias ---------- */
+@media (min-width: 640px) {
+  :root { --portrait: 12rem; }
+  .profile { max-width: 34rem; }
+  .portrait { margin-bottom: 1.9rem; }
+  .connect { margin-top: 2.75rem; }
+  .links { gap: 0.85rem; }
+  .link { min-height: 4rem; padding-right: 1rem; font-size: 1.02rem; }
+  .lead { font-size: 1.05rem; }
+}
+
+@media (min-width: 1024px) and (min-height: 760px) {
+  :root { --portrait: 13rem; }
+  .profile { max-width: 35rem; }
+}
+
+/* Pantallas bajas (laptops apaisadas): compactar el ritmo vertical */
+@media (min-width: 640px) and (max-height: 760px) {
+  :root { --portrait: 9.25rem; }
+  .profile { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+  .portrait { margin-bottom: 1.4rem; }
+  .ornament { margin: 0.9rem 0 0.8rem; }
+  .connect { margin-top: 1.6rem; }
+  .link { min-height: 3.6rem; }
+}
+
+/* ---------- Aparición progresiva ---------- */
+.reveal {
+  animation: reveal 0.8s var(--ease) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Secuencia de aparición */
+.portrait          { --d: 0ms; }
+.name              { --d: 120ms; }
+.ornament          { --d: 200ms; }
+.motto             { --d: 260ms; }
+.lead              { --d: 340ms; }
+.connect__title    { --d: 420ms; }
+.links li:nth-child(1) { --d: 480ms; }
+.links li:nth-child(2) { --d: 540ms; }
+.links li:nth-child(3) { --d: 600ms; }
+.links li:nth-child(4) { --d: 660ms; }
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.portrait.reveal { animation-name: reveal-portrait; animation-duration: 1s; }
+@keyframes reveal-portrait {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .link:hover,
+  .link:active { transform: none; }
+}
